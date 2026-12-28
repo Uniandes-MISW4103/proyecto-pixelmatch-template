@@ -5,9 +5,10 @@ const TEST_OUTPUT_DIR = "./test-results";
 const PAGE_URL = "https://angular-6-registration-login-example.stackblitz.io/register";
 const OUTPUT_FOLDER_PREFIX = "example-registration-vrt-";
 
-function browserSection(browserName) {
+function browserSection(browserName, { porcentaje }) {
   return `<div class="browser" id="browser-${browserName}">
     <h2>${browserName}</h2>
+    <p>Diferencia: ${porcentaje} %</p>
     <div class="imgline">
       <div class="imgcontainer">
         <span class="imgname">Reference (Before)</span>
@@ -62,7 +63,8 @@ if (browserFolders.length === 0) {
 for (const folder of browserFolders) {
   const browserName = folder.replace(OUTPUT_FOLDER_PREFIX, "");
   const outputDir = path.join(TEST_OUTPUT_DIR, folder);
-  const reportHtml = createReport(PAGE_URL, [browserSection(browserName)]);
+  const [result] = JSON.parse(fs.readFileSync(path.join(outputDir, "resultados.json"), "utf8"));
+  const reportHtml = createReport(PAGE_URL, [browserSection(browserName, result)]);
   fs.writeFileSync(path.join(outputDir, "index.html"), reportHtml);
   fs.copyFileSync("./public/index.css", path.join(outputDir, "index.css"));
   console.log(`VRT report generated: ${outputDir}/index.html`);

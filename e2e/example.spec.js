@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
 import fs from 'fs';
+import path from 'path';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 import { options } from '../vrt.config.js';
@@ -41,7 +42,20 @@ test.describe("registration", () => {
     const { width, height } = img1;
     const diff = new PNG({ width, height });
 
-    pixelmatch(img1.data, img2.data, diff.data, width, height, options);
+    const different = pixelmatch(img1.data, img2.data, diff.data, width, height, options);
     fs.writeFileSync(comparePath, PNG.sync.write(diff));
+
+    // The same shape as screenshots/reporte/resultados.json in the project (see the README), with the
+    // paths relative to this folder.
+    const result = {
+      herramienta: "ejemplo",
+      escenario: "registro",
+      paso: 1,
+      porcentaje: Number(((different / (width * height)) * 100).toFixed(2)),
+      base: path.basename(beforePath),
+      rc: path.basename(afterPath),
+      diferencias: path.basename(comparePath),
+    };
+    fs.writeFileSync(path.join(path.dirname(comparePath), "resultados.json"), JSON.stringify([result], null, 2));
   });
 });
