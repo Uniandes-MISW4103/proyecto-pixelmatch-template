@@ -7,8 +7,9 @@ import { options } from '../vrt.config.js';
 import abp from '../abp.cjs';
 
 // Example on an external demo (not the application under test): the registration page before and
-// after filling it with the administrator credentials of the repository's .env. In the project,
-// compare the same page in the two versions of the application (abp.ABP_URL and abp.ABP_RC_URL).
+// after filling it with the administrator credentials of the repository's .env.sesion. In the
+// project, compare the same page in the two versions of the application (abp.ABP_URL and
+// abp.ABP_RC_URL).
 const PAGE_URL = "https://angular-6-registration-login-example.stackblitz.io/register";
 const [firstName, ...lastName] = abp.ABP_ADMIN_NAME.split(" ");
 
